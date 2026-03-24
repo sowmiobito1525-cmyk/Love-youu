@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Love Story ❤️</title><style>
+body{margin:0;font-family:'Segoe UI';background:black;color:white;overflow:hidden;}
+.page{display:none;height:100vh;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:20px;}
+.active{display:flex;}
+button{padding:12px 25px;border:none;border-radius:25px;background:#ff4da6;color:white;cursor:pointer;margin:10px;box-shadow:0 0 10px #ff4da6;}
+input{padding:12px;border-radius:10px;border:none;}
+.typing{border-right:2px solid white;white-space:nowrap;overflow:hidden;animation:typing 4s steps(40,end),blink .7s infinite;}
+@keyframes typing{from{width:0}to{width:100%}}
+@keyframes blink{50%{border-color:transparent}}
+.fade{animation:fade 2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.heart{position:absolute;animation:float 6s linear infinite;}
+@keyframes float{0%{transform:translateY(100vh);}100%{transform:translateY(-10vh);opacity:0;}}
+.glow{font-size:28px;animation:glow 2s ease-in-out infinite alternate;}
+@keyframes glow{from{text-shadow:0 0 10px pink;}to{text-shadow:0 0 30px red;}}
+</style></head><body>
+<audio id="bgm" src="bgm.mp3" loop></audio><!-- PASSWORD WITH CLUE --><div id="p1" class="page active">
+<h2>🔒 Secret Entry</h2>
+<p>Clue 💡: Naan unna koopidura oru special word… adha small letter la type pannum 😉</p>
+<input id="pass" type="password" placeholder="enter clue word">
+<button onclick="unlock()">Unlock ❤️</button>
+</div><!-- INTRO --><div id="p2" class="page">
+<h1 class="typing">Hey Pondatii 💕</h1>
+<p class="fade">Unna paatha odane en life nalla maari pochu…</p>
+<button onclick="go(3)">Next</button>
+</div><!-- STORY --><div id="p3" class="page">
+<h2>📖 Namma Story</h2>
+<p>First time unna paatha moment… enakku innum fresh ah irukku…<br>Appove therinjiduchu… nee dhan en life ❤️</p>
+<button onclick="go(4)">Next</button>
+</div><!-- CONVO --><div id="p4" class="page">
+<h2>💬 Namma Chats</h2>
+<p>"Saptiya?"<br>"Miss pannuren"<br>"Love you di"<br><br>Indha words ellam enaku romba precious 💖</p>
+<button onclick="go(5)">Next</button>
+</div><!-- QUIZ 1 --><div id="p5" class="page">
+<h2>💘 Love Quiz</h2>
+<p>Q1: Naan unna epdi paakuren?</p>
+<button onclick="go(6)">Special ah 💖</button>
+<button onclick="alert('Wrong 😜')">Just normal</button>
+</div><!-- QUIZ 2 --><div id="p6" class="page">
+<p>Q2: Un sirippu enaku?</p>
+<button onclick="go(7)">Happiness 😊</button>
+<button onclick="alert('Wrong 😜')">Nothing</button>
+</div><!-- QUIZ 3 --><div id="p7" class="page">
+<p>Q3: Nee illana naan?</p>
+<button onclick="go(8)">Incomplete 💔</button>
+<button onclick="alert('Wrong 😜')">Okay dhan</button>
+</div><!-- QUIZ 4 --><div id="p8" class="page">
+<p>Q4: Un kooda irukaradhu enaku?</p>
+<button onclick="go(9)">Peace 😌</button>
+<button onclick="alert('Wrong 😜')">Time pass</button>
+</div><!-- QUIZ 5 --><div id="p9" class="page">
+<p>Q5: Naan unna vida mudiyuma?</p>
+<button onclick="go(10)">Mudiyadhu ❤️</button>
+<button onclick="alert('Impossible 😡')">Mudiyum</button>
+</div><!-- PHOTO --><div id="p10" class="page">
+<h2>💑 Namma Photo</h2>
+<img src="photo.jpg" width="220" style="border-radius:20px;box-shadow:0 0 20px pink;">
+<p>Indha moment enaku romba special 😍</p>
+<button onclick="go(11)">Next</button>
+</div><!-- GIF1 --><div id="p11" class="page">
+<img src="gif1.gif" width="150">
+<p>Un cute side paatha enakku romba pudikkum 🥺💕</p>
+<button onclick="go(12)">Next</button>
+</div><!-- GIF2 --><div id="p12" class="page">
+<img src="gif2.gif" width="150">
+<p>Un kooda irundha dhan real happiness 💖</p>
+<button onclick="go(13)">Next</button>
+</div><!-- GIF3 --><div id="p13" class="page">
+<img src="gif3.gif" width="150">
+<p>Konjam tears varum… aana adhu happiness dhaan 😭💖</p>
+<button onclick="go(14)">Next</button>
+</div><!-- LOVE QUOTE --><div id="p14" class="page">
+<h2>💌 Love Quote</h2>
+<p>"Nee en life la vandhadhu… enaku oru pudhu meaning kuduthuchu ❤️"</p>
+<button onclick="go(15)">Next</button>
+</div><!-- PROMISE --><div id="p15" class="page">
+<h2>💍 Promise</h2>
+<p>Naan un kooda dhaan irupen… enna nadandhalum vida matten… forever ❤️</p>
+<button onclick="go(16)">Next</button>
+</div><!-- HAPPY CRY --><div id="p16" class="page">
+<h2>😭💖</h2>
+<p>Sometimes naan azhuven… aana adhu kashtam illa…<br>Unna kidaichadhukku happiness tears dhaan…</p>
+<button onclick="go(17)">Next</button>
+</div><!-- FINAL --><div id="p17" class="page">
+<h1 class="glow">LOVE YOU DII PONDATII 💖</h1>
+<p>Thangoo… bubu… nee dhan en world 💕</p>
+<button onclick="fireworks()">Final Surprise 🎆</button>
+</div><script>
+const bgm=document.getElementById('bgm');
+function unlock(){
+ if(document.getElementById('pass').value==='mama'){
+  bgm.play();go(2);
+ } else alert('Try again 😜');
+}
+function go(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+}
+function heart(){
+ const h=document.createElement('div');
+ h.className='heart';h.innerHTML='❤️';
+ h.style.left=Math.random()*100+'vw';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+}
+setInterval(heart,300);
+function fireworks(){
+ for(let i=0;i<100;i++){
+  const s=document.createElement('div');
+  s.innerHTML='✨';
+  s.style.position='absolute';
+  s.style.left='50%';s.style.top='50%';
+  document.body.appendChild(s);
+  s.animate([{transform:'translate(0,0)'},{transform:`translate(${Math.random()*600-300}px,${Math.random()*600-300}px)`}],{duration:1200});
+  setTimeout(()=>s.remove(),1200);
+ }
+}
+</script></body>
+                               </html>
